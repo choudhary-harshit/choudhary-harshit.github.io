@@ -175,9 +175,16 @@
 
   <footer class="band" id="contact">
     <h2>Get in touch</h2>
-    <p>The best way to reach me is a message on LinkedIn.</p>
+    <p>Send me a message here, or find me on LinkedIn.</p>
+    <!-- messages go to my Google Form, which emails me -->
+    <form action="https://docs.google.com/forms/d/e/1FAIpQLSfTxZB8F0vBds_bAWUUgeiMOCYzkojcQ3QYm-Ow-LHgsyYH7w/formResponse" method="POST" target="_blank">
+      <label>Your name <input type="text" name="entry.1466758632" autocomplete="name" required></label>
+      <label>Your email <input type="email" name="entry.518671535" autocomplete="email" required></label>
+      <label>Message <textarea name="entry.457641461" rows="5" required></textarea></label>
+      <button class="button" type="submit">Send message</button>
+    </form>
     <p class="buttons">
-      <a class="button" href="https://www.linkedin.com/in/harshit-choudhary-822177336">Message me on LinkedIn</a>
+      <a class="button light" href="https://www.linkedin.com/in/harshit-choudhary-822177336">Message me on LinkedIn</a>
       <a class="button light" href="https://github.com/choudhary-harshit">See my GitHub</a>
     </p>
   </footer>
