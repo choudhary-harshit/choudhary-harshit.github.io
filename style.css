@@ -43,7 +43,7 @@ article { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-item
 .tools { color: #4a545d; font-size: 15px; }
 ul { padding-left: 20px; margin: 0 0 20px; }
 li { margin-bottom: 6px; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .yellow { background: #ffd84a; }
 
@@ -62,7 +62,7 @@ footer a:focus-visible { outline-color: #fff; }
   .band { padding-top: 44px; padding-bottom: 44px; }
   nav.band { padding-top: 10px; padding-bottom: 10px; column-gap: 18px; font-size: 16px; }
   .hero { padding-top: 20px; }
-  .hero, article, .two, .three { grid-template-columns: 1fr; gap: 28px; }
+  .hero, article, .three, .four { grid-template-columns: 1fr; gap: 28px; }
   .chart { height: 220px; }
   dl { grid-template-columns: 1fr; gap: 2px; }
   dd { margin-bottom: 18px; }
