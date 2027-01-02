@@ -47,6 +47,16 @@ li { margin-bottom: 6px; }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .yellow { background: #ffd84a; }
 
+.yellow .tools { color: #101418; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+/* project page */
+.after { padding-top: 0; }
+.number { font-size: 30px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+ol { padding-left: 24px; margin: 0 0 32px; max-width: 70ch; }
+pre { background: #101418; color: #fff; padding: 20px; border-radius: 8px; overflow-x: auto; font-size: 15px; max-width: 720px; }
+
 /* education and experience */
 dl { display: grid; grid-template-columns: 150px 1fr; gap: 18px 24px; margin: 0; }
 dt { font-weight: 600; }
@@ -69,7 +79,8 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
   .band { padding-top: 44px; padding-bottom: 44px; }
   nav.band { padding-top: 10px; padding-bottom: 10px; column-gap: 10px; font-size: 15px; justify-content: space-between; }
   .hero { padding-top: 20px; }
-  .hero, article, .three, .four { grid-template-columns: 1fr; gap: 28px; }
+  .hero, article, .two, .three, .four { grid-template-columns: 1fr; gap: 28px; }
+  .after { padding-top: 0; }
   .chart { height: 220px; }
   dl { grid-template-columns: 1fr; gap: 2px; }
   dd { margin-bottom: 18px; }

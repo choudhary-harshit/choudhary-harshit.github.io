@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK bank complaints dashboard | Harshit Choudhary</title>
+  <meta name="description" content="How I combined nine FCA files with Python and SQL and built a Power BI dashboard on UK bank complaints.">
+  <meta property="og:title" content="UK bank complaints dashboard">
+  <meta property="og:description" content="Which UK banks get the most complaints, and is it getting better?">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://choudhary-harshit.github.io/bank-complaints.html">
+  <meta property="og:image" content="https://choudhary-harshit.github.io/images/bank_dashboard.png">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="band">
+    <a href="index.html">Harshit Choudhary</a>
+    <a href="index.html#projects">All projects</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <main>
+    <section class="band yellow">
+      <h1>UK bank complaints dashboard</h1>
+      <p class="intro">Which UK banks get the most complaints, how often are customers right, and is it getting better?</p>
+      <p>Python, SQL, Power BI. Personal project, December 2026.</p>
+      <p class="buttons">
+        <a class="button" href="https://github.com/choudhary-harshit/uk-bank-complaints-dashboard">See the code on GitHub</a>
+      </p>
+    </section>
+
+    <section class="band">
+      <h2>What I found</h2>
+      <div class="three">
+        <div>
+          <p class="number">Almost 11 times</p>
+          <p>Consumer credit complaints grew from 326,976 in the first half of 2022 to 3,545,299
+             in the first half of 2026. The ten firms with the most all provide vehicle finance.</p>
+        </div>
+        <div>
+          <p class="number">76.7% to 55.1%</p>
+          <p>NatWest improved most. This is the share of its complaints decided in the
+             customer's favour. Starling went the other way, from 20.2% to 44.5%.</p>
+        </div>
+        <div>
+          <p class="number">115,687</p>
+          <p>Lloyds Bank had the most banking and credit card complaints in the first half
+             of 2026, up 32% on the six months before.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band after">
+      <h2>The dashboard</h2>
+      <div class="two">
+        <figure>
+          <a href="images/bank_comparison.png"><img src="images/bank_comparison.png" alt="Power BI page comparing complaints between UK banks"></a>
+          <figcaption>Comparing the banks with each other. Click to enlarge.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/bank_products.png"><img src="images/bank_products.png" alt="Power BI page showing complaints by product over time"></a>
+          <figcaption>Complaints by product over time. Click to enlarge.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band after">
+      <h2>How I did it</h2>
+      <ol>
+        <li><b>Looked first.</b> I printed the sheets and headers of all nine FCA files to see what changed between years.</li>
+        <li><b>Cleaned the data in Python.</b> I joined the files into one table of 5,104 rows covering 449 firms, and fixed firm names that were spelled in different ways.</li>
+        <li><b>Asked questions in SQL.</b> I wrote five queries, such as which banks improved most.</li>
+        <li><b>Built the dashboard.</b> I made four pages in Power BI.</li>
+      </ol>
+
+      <h3>The hardest part</h3>
+      <p>In the consumer credit sheet, the "upheld" column was a count in three files and a
+         fraction in the other six, and the header did not reliably say which. I checked each
+         file, then turned them all into percentages.</p>
+
+      <h3>One of the SQL queries</h3>
+      <p>This adds up the complaints for each product in each six months.</p>
+<pre><code>SELECT period, product_group,
+       SUM(opened) AS total_opened,
+       SUM(closed) AS total_closed
+FROM complaints
+GROUP BY period, product_group
+ORDER BY product_group, period;</code></pre>
+    </section>
+
+    <section class="band after">
+      <h2>What the data cannot tell you</h2>
+      <ul>
+        <li>The counts are not adjusted for size, so a bigger bank will usually have more complaints.</li>
+        <li>"Decided in the customer's favour" is the firm's own decision, not the Financial Ombudsman's.</li>
+        <li>The files do not say how much money was paid back to customers.</li>
+      </ul>
+      <p>The data comes from the <a href="https://www.fca.org.uk/data/complaints-data/previous-complaints-data">FCA complaints files</a>.</p>
+    </section>
+  </main>
+
+  <footer class="band">
+    <h2>Want to talk about this project?</h2>
+    <p class="buttons">
+      <a class="button" href="index.html#contact">Send me a message</a>
+      <a class="button light" href="index.html#projects">See my other projects</a>
+    </p>
+  </footer>
+
+</body>
+</html>
